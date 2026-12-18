@@ -1,0 +1,33 @@
+{
+  "passed": [
+    "app manifest icons, install scope and start route",
+    "repository subfolder startup and first chapter",
+    "Next and Previous change actual chapter, not just UI",
+    "table of contents has ≥100 unique chapter links",
+    "search finds title, gibberish yields zero results",
+    "year filter and Comics/MCU type filter",
+    "character filter matches appearances across more than one volume",
+    "reader genuinely changes text across 3 languages",
+    "theme changes and persists on reload",
+    "bookmark and favourite persist and appear in library",
+    "timeline year selection changes events",
+    "quiz accepts a choice and advances to a new question",
+    "share fallback copies a chapter-level deep link",
+    "font scale setting changes rendered reader and persists",
+    "image preview opens with a decoded local illustration",
+    "scroll mode displays multiple chapters and can return",
+    "local illustrations decode at all chapter positions",
+    "desktop horizontal overflow = 0",
+    "service worker controls repo path and text opens offline",
+    "320px Android-like layout and table of contents no overflow",
+    "iPhone 13 emulation layout and table of contents no overflow",
+    "WebKit mobile navigation and offline first chapter",
+    "no runtime exceptions",
+    "no broken local fetches or assets"
+  ],
+  "failed": [],
+  "observations": [],
+  "jsErrors": [],
+  "HTTPerrors": [],
+  "failedLoads": []
+}
