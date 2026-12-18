@@ -1,5 +1,6 @@
 import {copyFor,titleFor,tr,volumeOf,volumeName,rom} from './languages.js';
 export const el=(tag,props={},...children)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(props))if(v!==undefined&&v!==null){if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v)}n.append(...children.flat().filter(x=>x!=null));return n};
+export function phonePdfLink(lang,id){return el('a',{id,class:'phone-pdf',href:'./downloads/marvel-chronicles-phone-fit.pdf',download:'Marvel-Chronicles-Phone-Fit.pdf'},el('b',{'data-label':'pdf'},tr(lang,'pdf')),el('small',{'data-label':'pdfNote'},tr(lang,'pdfNote')))}
 export const linkFor=p=>'#page='+p;
 export function chapterLink(p,lang){return el('a',{class:'chapter-link',href:linkFor(p.id),'data-id':p.id},el('b',{},String(p.id).padStart(2,'0')+' · '),titleFor(p,lang),el('small',{},[p.year,p.facts?.issue??p.facts?.issues??p.facts?.['First appearance'],tr(lang,p.type)].filter(Boolean).join(' · ')))}
 const aliases={'spider-man':'spider','iron-man':'iron','black-panther':'panther','doctor-strange':'strange','captain-america':'cap','cosmic':'thanos'};
@@ -12,6 +13,7 @@ export function makePage(page,lang,onArt,related,cast=[],media={}){
  head.append(page.id===1?el('h1',{},'Marvel Universe',el('em',{},'The Ultimate Chronicles')):el('h1',{},title));
  if(page.id===1)head.append(el('p',{class:'tagline'},'The Journey Through Marvel History, Heroes, Villains & Multiverse'),el('p',{class:'byline'},'VOLUME 01 EDITION · PRESENTED BY ZEN CREATIVITY · @zencreativity27'));
  else head.append(el('p',{class:'tagline'},[tr(lang,'page')+' '+page.id,tr(lang,page.type),page.id>=21&&page.id<=55?tr(lang,'profile'):page.id>=56&&page.id<=88?tr(lang,'story'):''].filter(Boolean).join(' · ')));
+ if(page.id===1)head.append(phonePdfLink(lang,'cover-pdf'));
  const header=el('header',{class:'feature'},head);
  if(cover)header.append(el('div',{class:'cover-monograph','aria-hidden':'true'},el('b',{},'01'),el('span',{},'1939 → MARVEL NOW')));
  const sourceHref=(page.cover?.url&&/^https:\/\//.test(page.cover.url))?page.cover.url:page.sources?.find(s=>/^https:\/\//.test(s.url))?.url;

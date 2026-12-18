@@ -54,3 +54,7 @@ This is an unofficial, independent fan-made educational reference guide. Marvel 
 ## Editorial visuals and typography
 
 Tap **Aa** to change text size, font family, or line spacing. Your reading preferences are saved on this device. Artwork comes from referenced studio press material released for sharing or the official video publisher’s embeddable previews; third-party artwork is not bundled in the offline cache. Where no approved visual is available, the reader links to the original source instead. MCU publicity is labeled as such and is never substituted as an original comic cover. The book is an independent, non-commercial editorial reference and is not endorsed by Marvel or Disney.
+
+### Full-book Phone Fit PDF
+
+Use **Download PDF · Phone Fit** on the cover or in Settings. One downloadable Hinglish PDF includes all 114 chapters, bookmarked navigation, selected editorial press stills and clickable official-artwork links. The page aspect ratio matches the Indian realme 15 5G (1280 × 2800); viewer controls may leave a small margin. The PDF is static: use the website reader for swipe animations and adjustable typography. The PDF is not pre-cached with the web app; once saved, a PDF viewer can open it offline.

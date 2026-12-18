@@ -213,3 +213,9 @@ h1{font-family:Impact,"Arial Narrow","Roboto Condensed",system-ui,sans-serif;fon
 .body-copy .english-title{margin:0 0 .7rem;font:700 .72rem/1.4 system-ui,sans-serif;letter-spacing:.035em}
 :root[data-reader-mode=page]:not([lang="hi"]) .story-lead::first-letter{font:700 2.5em/.85 Georgia,serif;float:left;margin:.07em .12em 0 0;color:#8f2c44}
 .official-play.has-thumb>span{font-size:1.45rem;line-height:1}
+
+.phone-pdf{box-sizing:border-box;display:grid;gap:.16rem;width:fit-content;max-width:100%;margin:.65rem 0 1rem;padding:.55rem .72rem;border:1px solid #e1a66d;border-radius:.3rem;background:#3f1725;color:#ffe3ba;text-decoration:none;line-height:1.27;font-size:.88rem;letter-spacing:.01em;text-shadow:none}
+.phone-pdf small{font-size:.68rem;color:#f4d3ba}.phone-pdf:hover,.phone-pdf:focus-visible{background:#641f36;color:white}.phone-pdf:focus-visible{outline:2px solid #e1a66d;outline-offset:3px}
+@media print{.phone-pdf{display:none!important}}
+
+#cover-pdf{pointer-events:auto}

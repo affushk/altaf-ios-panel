@@ -1,5 +1,5 @@
 import {visualFor} from './official-visuals.js';
-import {el,makePage,openZoom,chapterLink,linkFor} from './book-reader.js';
+import {el,makePage,openZoom,chapterLink,linkFor,phonePdfLink} from './book-reader.js';
 import {tr,copyFor,titleFor,langs,volumeOf,volumeName,rom} from './languages.js';
 import {search} from './search.js';
 import {entries} from './timeline.js';
@@ -115,7 +115,7 @@ function bodyFor(view){
   const speedvalue=el('output',{},Number(st.speed).toFixed(1)+'×');
   const theme=el('button',{id:'theme',onclick:()=>{st.theme=st.theme==='light'?'dark':'light';save(st);labels();theme.textContent=t(st.theme==='light'?'dark':'light')}},t(st.theme==='light'?'dark':'light'));
   const actions=el('div',{class:'settings-grid'},theme,el('button',{id:'focus',onclick:focusMode},t(focus?'exitFocus':'focus')),el('button',{id:'listen',onclick:narrate},t(speech?'stop':'listen')),el('button',{id:'random',onclick:()=>{const pool=pages.filter(p=>p.id>=56&&p.id<=88&&p.id!==active);if(pool.length){panel.close();go(pool[Math.floor(Math.random()*pool.length)].id)}}},t('random')),el('button',{id:'print',onclick:()=>{panel.close();setTimeout(()=>window.print(),70)}},t('print')),el('button',{id:'install',onclick:install},t('install')));
-  body.append(el('div',{class:'settings-grid'},field(t('font'),font),field(t('speed'),el('span',{},speedvalue,speed))),actions,note(t('installHelp')));
+  body.append(phonePdfLink(st.lang,'settings-pdf'),el('div',{class:'settings-grid'},field(t('font'),font),field(t('speed'),el('span',{},speedvalue,speed))),actions,note(t('installHelp')));
  }
 }
 function renderQuiz(body){
