@@ -4,19 +4,19 @@ Volume 01 edition · Presented by **ZEN CREATIVITY** · **@zencreativity27**
 
 This is a buildless, static, independent fan encyclopedia. The reader, artwork and content are included. No login, backend, API key, npm install, analytics or CDN is needed.
 
-## GitHub Pages in this repository
+## Mobile e-book edition
 
-In `affushk/altaf-ios-panel`, the Marvel book is isolated on `marvel-pages`. To publish this branch: **Settings → Pages → Deploy from a branch → marvel-pages → /(root) → Save.** Do not select the APK project's `main` branch. The expected URL after GitHub completes deployment is `https://affushk.github.io/altaf-ios-panel/`.
+Open the cover in the default page mode. Swipe left to advance or right to return; scroll vertically within longer pages. On phones, the top menu opens chapters, settings, languages and reader tools. Portraits are original stylised fan illustrations, not official stills, and story-specific source links remain on the same page.
 
-The instructions below describe how to make a separate copy in a new repository if needed.
-
-## Publish a separate copy on GitHub Pages
+## Publish it on free GitHub Pages (Android or desktop)
 
 1. Unzip the package. Open a **new** GitHub repository named `zen-marvel-chronicles`. Select **Public** for free Pages on a personal account. Do not reuse your textile or other repositories.
 2. Upload the **contents** of the extracted `zen-marvel-chronicles` folder to the new repository’s `main` branch, retaining the folder structure. Do not upload the ZIP or a second nested project folder. The repository root must directly show `index.html`, `css/`, `js/`, `data/` and `assets/`. On a phone, using the desktop view and a file manager, Git is generally easier than browser upload for nested folders. If the file picker skips the hidden `.nojekyll`, create an empty `.nojekyll` file at the root through GitHub’s Add file menu. See the Git commands below as an alternative.
 3. In the new repository, go to **Settings → Pages → Build and deployment → Deploy from a branch**. Choose **main** and **/(root)**, then **Save**.
 4. Visit the URL shown under **Settings → Pages** after deployment. The standard address is `https://YOUR-GITHUB-USERNAME.github.io/zen-marvel-chronicles/`. A trailing slash is recommended.
 5. Load it online once, then reopen after the offline cache is ready. Android Chrome: menu → Install app / Add to Home screen. iPhone Safari: Share → Add to Home Screen. Your exact options depend on browser and OS.
+
+For the approved repository `affushk/altaf-ios-panel`, set GitHub Pages to the separate `marvel-pages` branch and `/(root)`. The launcher's `main` branch is unchanged.
 
 Official guide: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
 

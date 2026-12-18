@@ -7,3 +7,7 @@
 - **Deployment:** Validated as a static repository-subfolder site. GitHub redirected repository creation to sign-in; no GitHub deployment was made and no other project was touched. Follow README.md to deploy the package.
 
 Reproduce data checks with `python3 tests/check-data.py`. If you already use Playwright, `node tests/browser-qa.cjs` runs the local browser tests; set `ZEN_TRY_WEBKIT=1` to include WebKit when installed. Tests do not run in production and no Playwright install is required to use this website.
+
+## Mobile e-book edition
+
+WebKit browser test, 2026-12-18: cover and chapter navigation, simulated touch sequences for left/right, vertical-gesture rejection, back/next buttons, bookmark, chapter search, language switching, art zoom, 114-page scroll mode, and reload/navigation from service-worker cache when the origin returns 503. No uncaught page exceptions. Layout checked at 320, 360, 393, 430, 768 and 1366 CSS pixels on the cover, welcome page, multiple character/event pages, and back cover without horizontal overflow. All 35 profile pages showed a loaded original vector illustration; team pages feature a named representative. These are browser checks, not tests on a physical phone.
