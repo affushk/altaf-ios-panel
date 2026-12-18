@@ -1,5 +1,5 @@
-import {charactersOn} from './portraits.js';
-import {el,makePage,openZoom,chapterLink,linkFor,themeFor} from './book-reader.js';
+import {visualFor} from './official-visuals.js';
+import {el,makePage,openZoom,chapterLink,linkFor} from './book-reader.js';
 import {tr,copyFor,titleFor,langs,volumeOf,volumeName,rom} from './languages.js';
 import {search} from './search.js';
 import {entries} from './timeline.js';
@@ -9,7 +9,7 @@ if(!langs.includes(st.lang))st.lang='hinglish';
 if(!['page','scroll'].includes(st.mode))st.mode='page';
 const t=k=>tr(st.lang,k), readArt=openZoom($('art'));
 let pages=[],byId=new Map(),years=new Map(),quiz=[],active=1,indexed='',installEvent,observer,scrollToken=0,sourceState={},currentTimeline=1939,quizIndex=0,score=0,answered=false,speech,focus=false;
-const labels=()=>{root.lang=st.lang==='hinglish'?'hi-Latn':st.lang;root.dataset.theme=st.theme;root.dataset.readerMode=st.mode;root.style.setProperty('--body',Number(st.font)+'rem');$('lang').value=st.lang;for(const e of document.querySelectorAll('[data-label]'))e.textContent=t(e.dataset.label);$('book-menu').setAttribute('aria-label',t('settings')+' / '+t('index'));$('quick-bookmark').setAttribute('aria-label',t('bookmark'));$('connection').textContent=t(navigator.onLine?'online':'offline');$('mode').textContent=t(st.mode==='page'?'scroll':'paged')};
+const labels=()=>{root.lang=st.lang==='hinglish'?'hi-Latn':st.lang;root.dataset.theme=st.theme;root.dataset.readerMode=st.mode;root.dataset.type=['classic','clean','editorial'].includes(st.type)?st.type:'classic';root.dataset.spacing=['compact','balanced','relaxed'].includes(st.spacing)?st.spacing:'balanced';root.style.setProperty('--body',Number(st.font)+'rem');$('lang').value=st.lang;for(const e of document.querySelectorAll('[data-label]'))e.textContent=t(e.dataset.label);$('type-menu').setAttribute('aria-label',({en:'Reading appearance',hi:'पढ़ने का रूप',hinglish:'Font aur reading style'}[st.lang]));$('book-menu').setAttribute('aria-label',t('settings')+' / '+t('index'));$('quick-bookmark').setAttribute('aria-label',t('bookmark'));$('connection').textContent=t(navigator.onLine?'online':'offline');$('mode').textContent=t(st.mode==='page'?'scroll':'paged')};
 const get=path=>fetch(path).then(r=>{if(!r.ok)throw Error(path+' '+r.status);return r.json()});
 function last(){return pages.at(-1)?.id??1}
 function fromHash(){const n=Number(new URLSearchParams(location.hash.slice(1)).get('page'));return byId.has(n)?n:null}
@@ -31,7 +31,7 @@ function castFor(p){
  return pages.filter(q=>q.character&&q.sources?.[0]&&[q.character,...(synonyms[q.character]??[])].some(term=>cast.includes(term.toLowerCase()))).slice(0,8)
 }
 function make(p){
- const cast=castFor(p);const a=makePage(p,st.lang,readArt,nearby(p),cast,charactersOn(p,cast,id=>byId.get(id)));
+ const cast=castFor(p);const a=makePage(p,st.lang,readArt,nearby(p),cast,visualFor(p));
  if(p.id===3){const box=a.querySelector('.inline-index');for(const group of groupPages(pages))box.append(group)}
  return a;
 }
@@ -66,7 +66,8 @@ function go(id,{route=true,animate=true,scroll=true}={}){
  if(scroll)moveScroll(id,animate&&st.mode==='scroll');
 }
 function step(delta){const i=pages.findIndex(p=>p.id===active);if(pages[i+delta])go(pages[i+delta].id)}
-function showPanel(name){indexed=name;$('panel-title').textContent=t(name);sourceState={};bodyFor(name);if(!panel.open)panel.showModal()}
+const lookTitle=()=>({en:'Reading appearance',hi:'पढ़ने का रूप',hinglish:'Font aur reading style'}[st.lang]);
+function showPanel(name){indexed=name;$('panel-title').textContent=name==='appearance'?lookTitle():t(name);sourceState={};bodyFor(name);if(!panel.open)panel.showModal()}
 function groupPages(items){
  const groups=new Map();
  for(const p of items){const v=volumeOf(p.id);if(!groups.has(v))groups.set(v,[]);groups.get(v).push(p)}
@@ -89,9 +90,22 @@ function bodyFor(view){
   body.append(el('div',{class:'filters'},field(t('search'),q),field(t('year'),year),field(t('kind'),kind),field(t('character'),character)),results);q.oninput=filter;year.onchange=kind.onchange=character.onchange=filter;filter();
  }else if(view==='timeline'){
   const tiles=el('div',{class:'years'}), results=el('section',{id:'timeline-results'});let current;
-  function see(y,b){currentTimeline=y;current?.setAttribute('aria-pressed','false');current=b;b.setAttribute('aria-pressed','true');const hits=years.get(y);results.replaceChildren(el('h3',{},String(y)),...(hits.length?[el('div',{class:'year-grid'},hits.map(p=>el('div',{class:'year-card'},el('img',{loading:'lazy',src:'./assets/images/'+themeFor(p)+'.svg',alt:''}),chapterLink(p,st.lang),p.sources?.[0]?el('a',{class:'year-source',href:p.sources[0].url,target:'_blank',rel:'noopener noreferrer'},p.sources[0].label):null)))]:[note(t('timelineEmpty'))]));}
+  function see(y,b){currentTimeline=y;current?.setAttribute('aria-pressed','false');current=b;b.setAttribute('aria-pressed','true');const hits=years.get(y);results.replaceChildren(el('h3',{},String(y)),...(hits.length?[el('div',{class:'year-grid'},hits.map(p=>el('div',{class:'year-card'},el('span',{class:'year-plate','aria-hidden':'true'},String(p.year??y)),chapterLink(p,st.lang),p.sources?.[0]?el('a',{class:'year-source',href:p.sources[0].url,target:'_blank',rel:'noopener noreferrer'},p.sources[0].label):null)))]:[note(t('timelineEmpty'))]));}
   for(const [y,hit] of years){const b=el('button',{'data-year':y,'data-event':String(!!hit.length),'aria-pressed':'false',onclick:()=>see(y,b)},String(y));tiles.append(b);if(y===currentTimeline)see(y,b)}
   body.append(note(t('timelineNote')),tiles,results);
+ }else if(view==='appearance'){
+  const l=st.lang;
+  const ui={en:['Text size','Font style','Line spacing','Classic','Clean','Editorial','Compact','Balanced','Relaxed','The story continues across pages.'],hi:['अक्षर का आकार','फ़ॉन्ट का अंदाज़','लाइन की दूरी','क्लासिक','साफ़','एडिटोरियल','कम','सामान्य','ज़्यादा','कहानी अगले पन्ने पर जारी है।'],hinglish:['Text size','Font style','Line ki doori','Classic','Clean','Editorial','Kam','Normal','Zyada','Kahani agle panne par jaari hai.']}[l];
+  const value=el('output',{id:'type-percent'});
+  const preview=el('p',{class:'type-sample'},ui[9]);
+  const setSize=n=>{st.font=Number(Math.max(.9,Math.min(1.56,n)).toFixed(2));value.value=Math.round(st.font/1.04*100)+'%';down.disabled=st.font<=.9;up.disabled=st.font>=1.56;save(st);labels()};
+  const down=el('button',{id:'type-down','aria-label':ui[0]+' −',onclick:()=>setSize(Number(st.font)-.10)},'A−');
+  const up=el('button',{id:'type-up','aria-label':ui[0]+' +',onclick:()=>setSize(Number(st.font)+.10)},'A+');
+  const type=select('type-style',[['classic',ui[3]],['clean',ui[4]],['editorial',ui[5]]],st.type);
+  const spacing=select('type-spacing',[['compact',ui[6]],['balanced',ui[7]],['relaxed',ui[8]]],st.spacing);
+  type.onchange=()=>{st.type=type.value;save(st);labels()};spacing.onchange=()=>{st.spacing=spacing.value;save(st);labels()};
+  setSize(Number(st.font)||1.04);
+  body.append(el('div',{class:'size-tools',role:'group','aria-label':ui[0]},down,value,up),el('div',{class:'settings-grid appearance-options'},field(ui[1],type),field(ui[2],spacing)),preview);
  }else if(view==='library'){
   for(const key of ['bookmarks','favorites','history']){const items=st[key].map(i=>byId.get(i)).filter(Boolean);body.append(el('h3',{},t(key)),items.length?list(items):note(t('nothing')))}
  }else if(view==='quiz'){renderQuiz(body)}
@@ -122,9 +136,10 @@ async function focusMode(){
 let toastTimer;
 function toast(s,long=3100){const n=$('notice');n.textContent=s;n.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{n.hidden=true},long)}
 async function share(){const url=new URL(location.href);url.hash=linkFor(active);const data={title:byId.get(active).title,url:url.href};if(navigator.share){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(url.href);toast(t('linked'))}catch{window.prompt(t('copyLink'),url.href)}}
-function bookMenu(shown){root.classList.toggle('book-menu-open',shown);$('book-menu').setAttribute('aria-expanded',String(shown))}
+function bookMenu(shown){root.classList.toggle('book-menu-open',shown);$('type-menu').setAttribute('aria-label',({en:'Reading appearance',hi:'पढ़ने का रूप',hinglish:'Font aur reading style'}[st.lang]));$('book-menu').setAttribute('aria-expanded',String(shown))}
 function bind(){
  $('book-menu').onclick=()=>bookMenu(!root.classList.contains('book-menu-open'));
+ $('type-menu').onclick=()=>{bookMenu(false);showPanel('appearance')};
  $('quick-bookmark').onclick=()=>$('bookmark').click();
  for(const k of ['index','timeline','library','quiz','settings'])$('view-'+k).onclick=()=>{bookMenu(false);if(k==='quiz'&&answered){quizIndex++;answered=false}showPanel(k)};
  $('close-panel').onclick=()=>panel.close();$('close-art').onclick=()=>$('art').close();
@@ -132,7 +147,7 @@ function bind(){
  $('mode').onclick=()=>{const id=active;st.mode=st.mode==='page'?'scroll':'page';save(st);bookMenu(false);labels();paint();moveScroll(id);updateNav(id)};
  $('bookmark').onclick=()=>{toggle(st,'bookmarks',active);updateNav(active,false)};$('favorite').onclick=()=>{toggle(st,'favorites',active);updateNav(active,false)};
  $('continue').onclick=()=>go(st.page);$('share').onclick=share;
- $('lang').onchange=e=>{st.lang=e.target.value;save(st);stopVoice();labels();paint();if(st.mode==='scroll')moveScroll(active);if(panel.open){$('panel-title').textContent=t(indexed);bodyFor(indexed)}};
+ $('lang').onchange=e=>{st.lang=e.target.value;save(st);stopVoice();labels();paint();if(st.mode==='scroll')moveScroll(active);if(panel.open){$('panel-title').textContent=indexed==='appearance'?lookTitle():t(indexed);bodyFor(indexed)}};
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#page="]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const id=Number(a.hash.split('=')[1]);if(byId.has(id)){e.preventDefault();if(panel.open)panel.close();go(id)}}});
  addEventListener('hashchange',()=>{const id=fromHash();if(id!==null&&id!==active)go(id,{route:false})});
  addEventListener('keydown',e=>{if(e.defaultPrevented||panel.open||$('art').open||e.target.closest('input,select,button,textarea,[contenteditable]'))return;if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='Escape'&&focus){focus=false;document.body.classList.remove('focus')}});

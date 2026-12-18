@@ -11,3 +11,7 @@ Reproduce data checks with `python3 tests/check-data.py`. If you already use Pla
 ## Mobile e-book edition
 
 WebKit browser test, 2026-12-18: cover and chapter navigation, simulated touch sequences for left/right, vertical-gesture rejection, back/next buttons, bookmark, chapter search, language switching, art zoom, 114-page scroll mode, and reload/navigation from service-worker cache when the origin returns 503. No uncaught page exceptions. Layout checked at 320, 360, 393, 430, 768 and 1366 CSS pixels on the cover, welcome page, multiple character/event pages, and back cover without horizontal overflow. All 35 profile pages showed a loaded original vector illustration; team pages feature a named representative. These are browser checks, not tests on a physical phone.
+
+## Editorial edition
+
+Browser-tested the official-media and font changes on 320/360/393/430/768/1366 CSS-pixel widths, both page-turn directions, inline visual/zoom, **Aa** preferences persisted through reload, bookmark, chapters, search, language switching, and offline text. Each character page links to an official source. Official video availability was checked with YouTube oEmbed and press-image URLs returned image responses. Availability of external video playback can vary by browser, network or region. Media is not shipped offline.

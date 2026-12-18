@@ -4,19 +4,47 @@ export const linkFor=p=>'#page='+p;
 export function chapterLink(p,lang){return el('a',{class:'chapter-link',href:linkFor(p.id),'data-id':p.id},el('b',{},String(p.id).padStart(2,'0')+' · '),titleFor(p,lang),el('small',{},[p.year,p.facts?.issue??p.facts?.issues??p.facts?.['First appearance'],tr(lang,p.type)].filter(Boolean).join(' · ')))}
 const aliases={'spider-man':'spider','iron-man':'iron','black-panther':'panther','doctor-strange':'strange','captain-america':'cap','cosmic':'thanos'};
 export function themeFor(page){let t=aliases[page.theme]??page.theme;return ['spider','iron','hulk','thor','strange','panther','cap','thanos','doom','neutral'].includes(t)?t:'neutral'}
-export function makePage(page,lang,onArt,related,cast=[],portraits=[]){
- const theme=themeFor(page), cover=page.id===1||page.id===114, title=titleFor(page,lang), img=portraits[0]?.src??('./assets/images/'+(cover?'cover':theme)+'.svg');
+export function makePage(page,lang,onArt,related,cast=[],media={}){
+ const theme=themeFor(page), cover=page.id===1||page.id===114, title=titleFor(page,lang);
+ const ui={hinglish:['Asli artwork dekhein','Official cover catalog','Character ka official reference','Marvel Studios · official press image','Official Marvel video · YouTube','YouTube par kholein','COMIC ARCHIVE','ISSUE / ERA'],en:['View original artwork','Official cover catalogue','Official character reference','Marvel Studios · official press image','Official Marvel video · YouTube','Open on YouTube','COMIC ARCHIVE','ISSUE / ERA'],hi:['मूल चित्र देखें','आधिकारिक कवर कैटलॉग','चरित्र का आधिकारिक संदर्भ','Marvel Studios · आधिकारिक प्रेस चित्र','आधिकारिक Marvel वीडियो · YouTube','YouTube पर खोलें','कॉमिक अभिलेख','अंक / दौर']}[lang];
  const article=el('article',{class:'page'+(cover?' cover':''),'data-page':page.id,'data-theme':theme,id:'chapter-'+page.id});
  const head=el('div',{class:'headline'},el('div',{class:'stamp'},el('i'),tr(lang,'volume')+' '+rom(volumeOf(page.id))+' · '+volumeName(volumeOf(page.id),lang)+(page.year?' · '+page.year:'')));
- head.append(cover&&page.id===1?el('h1',{},'Marvel Universe',el('em',{},'The Ultimate Chronicles')):el('h1',{},title));
+ head.append(page.id===1?el('h1',{},'Marvel Universe',el('em',{},'The Ultimate Chronicles')):el('h1',{},title));
  if(page.id===1)head.append(el('p',{class:'tagline'},'The Journey Through Marvel History, Heroes, Villains & Multiverse'),el('p',{class:'byline'},'VOLUME 01 EDITION · PRESENTED BY ZEN CREATIVITY · @zencreativity27'));
- else head.append(el('p',{class:'tagline'},[tr(lang,'page')+' '+page.id, tr(lang,page.type), page.id>=21&&page.id<=55?tr(lang,'profile'):page.id>=56&&page.id<=88?tr(lang,'story'):''].filter(Boolean).join(' · ')));
- const fig=el('figure',{},el('button',{type:'button',class:'art-button','aria-label':tr(lang,'openArt'),onclick:()=>onArt(img,portraits[0]?.name??title)},el('img',{src:img,alt:portraits[0]?.name??'',loading:'eager',decoding:'async'}),el('span',{},'⤢ '+tr(lang,'openArt'))),el('figcaption',{},portraits[0] ? portraits[0].name+' · '+({en:'Original fan illustration',hi:'मौलिक फैन चित्र',hinglish:'Original fan illustration'}[lang]) : tr(lang,'fallback')));
- article.append(el('header',{class:'feature'},head,fig));
- if(portraits.length>1)article.append(el('div',{class:'portrait-strip','aria-label':tr(lang,'cast')},portraits.slice(1).map(person=>el('button',{type:'button',class:'portrait-chip',onclick:()=>onArt(person.src,person.name),'aria-label':person.name+' · '+tr(lang,'openArt')},el('img',{src:person.src,alt:'',loading:'lazy'}),el('b',{},person.name)))));
+ else head.append(el('p',{class:'tagline'},[tr(lang,'page')+' '+page.id,tr(lang,page.type),page.id>=21&&page.id<=55?tr(lang,'profile'):page.id>=56&&page.id<=88?tr(lang,'story'):''].filter(Boolean).join(' · ')));
+ const header=el('header',{class:'feature'},head);
+ if(cover)header.append(el('div',{class:'cover-monograph','aria-hidden':'true'},el('b',{},'01'),el('span',{},'1939 → MARVEL NOW')));
+ const sourceHref=(page.cover?.url&&/^https:\/\//.test(page.cover.url))?page.cover.url:page.sources?.find(s=>/^https:\/\//.test(s.url))?.url;
+ const watch=media.video?'https://www.youtube.com/watch?v='+media.video:null;
+ const label=media.label??page.character??page.title;
+ const videoLabel=media.videoLabel??label;
+ const mediaWrap=el('div',{class:'chapter-visual'});
+ const moreMedia=el('div',{class:'chapter-visual after-story'});
+ if(!cover&&media.image){
+   const fig=el('figure',{class:'official-still'},el('button',{class:'art-button',type:'button','aria-label':label,onclick:()=>onArt(media.image,label)},el('img',{src:media.image,alt:label,decoding:'async',loading:'lazy'})),el('figcaption',{},label+' · '+ui[3]+' · © Disney / Marvel'));
+   const image=fig.querySelector('img');image.addEventListener('error',()=>fig.remove(),{once:true});mediaWrap.append(fig);
+ }
+ if(!cover&&watch){
+   const play=el('button',{class:'official-play',type:'button'},el('span',{'aria-hidden':'true'},'▷'),el('b',{},videoLabel),el('small',{},ui[4]));
+   if(media.thumb&&!media.image){const thumb=el('img',{src:media.thumb,alt:'',loading:'lazy',decoding:'async'});thumb.addEventListener('error',()=>{thumb.remove();play.classList.remove('has-thumb')},{once:true});play.prepend(thumb);play.classList.add('has-thumb')}
+   const slot=el('div',{class:'player-slot'},play);
+   play.addEventListener('click',()=>{
+    const iframe=el('iframe',{src:'https://www.youtube-nocookie.com/embed/'+media.video+'?rel=0',title:videoLabel,allow:'encrypted-media; picture-in-picture; fullscreen',allowfullscreen:'',referrerpolicy:'strict-origin-when-cross-origin'});
+    slot.replaceChildren(iframe); iframe.focus();
+   });
+   (media.image?moreMedia:mediaWrap).append(slot,el('a',{class:'visual-fallback',href:watch,target:'_blank',rel:'noopener noreferrer'},ui[5]+' ↗'));
+ }
+ if(!cover&&media.source)moreMedia.append(el('a',{class:'visual-fallback',href:media.source,target:'_blank',rel:'noopener noreferrer'},(media.sourceLabel??ui[3])+' · Source ↗'));
+ if(!cover&&sourceHref)moreMedia.append(el('a',{class:'source-ribbon',href:sourceHref,target:'_blank',rel:'noopener noreferrer'},el('span',{'aria-hidden':'true'},'▤'),el('b',{},page.cover?.url?ui[1]:page.character?ui[2]:tr(lang,'sources')),el('span',{'aria-hidden':'true'},'↗')));
+ if(mediaWrap.childElementCount)header.append(mediaWrap);
+ article.append(header);
  if(!cover)article.append(el('div',{class:'page-folio'},el('b',{},'ZEN CREATIVITY'),el('span',{},String(page.id).padStart(2,'0'))));
- const body=el('section',{class:'body-copy'},copyFor(page,lang).map(p=>el('p',{},p)));
- if(lang!=='en'&&title!==page.title)body.prepend(el('p',{class:'dialog-note'},page.title));
+ const copy=copyFor(page,lang);
+ const paragraphs=copy.map((p,i)=>el('p',{class:'story-paragraph'+(i===0?' story-lead':'')},p));
+ if(paragraphs.length>=2&&!cover)paragraphs.splice(1,0,el('div',{class:'ink-divider','aria-hidden':'true'},'◆'));
+ const body=el('section',{class:'body-copy'},paragraphs);
+ if(lang!=='en'&&title!==page.title)body.prepend(el('p',{class:'dialog-note english-title'},page.title));
+ if(moreMedia.childElementCount)body.append(moreMedia);
  if(page.facts&&Object.keys(page.facts).length){const facts=el('dl');for(const [k,v] of Object.entries(page.facts))if(v!=null&&v!=='')facts.append(el('dt',{},k),el('dd',{},typeof v==='object'?(Array.isArray(v)?v.join('\n'):Object.entries(v).map(([a,b])=>a+': '+b).join('\n')):String(v)));body.append(el('details',{class:'chapter-meta'},el('summary',{},tr(lang,'facts')),facts))}
  if(page.cover?.url&&/^https:\/\//.test(page.cover.url))body.append(el('div',{class:'cover-reference'},el('div',{},el('b',{},page.cover.caption??page.title),page.cover.credits?el('small',{},page.cover.credits):null),el('a',{href:page.cover.url,target:'_blank',rel:'noopener noreferrer'},tr(lang,'originalCover')+' ↗')));
  if(page.id===3)body.append(el('div',{class:'inline-index'}));

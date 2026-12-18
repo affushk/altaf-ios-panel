@@ -50,3 +50,7 @@ Open `http://localhost:8080/zen-marvel-chronicles/`. After a successful first on
 - Original covers and character art are linked through their source catalog pages. No Marvel cover usage permission is implied; this package does not bundle or hotlink Marvel’s images or reproductions of comic pages. All packaged illustrations are original editorial graphics for this site; they are explicitly marked as such.
 
 This is an unofficial, independent fan-made educational reference guide. Marvel characters, comic covers, trademarks and artwork belong to their respective rights holders. This website is not affiliated with or endorsed by Marvel or Disney.
+
+## Editorial visuals and typography
+
+Tap **Aa** to change text size, font family, or line spacing. Your reading preferences are saved on this device. Artwork comes from referenced studio press material released for sharing or the official video publisher’s embeddable previews; third-party artwork is not bundled in the offline cache. Where no approved visual is available, the reader links to the original source instead. MCU publicity is labeled as such and is never substituted as an original comic cover. The book is an independent, non-commercial editorial reference and is not endorsed by Marvel or Disney.

@@ -159,3 +159,57 @@ h1{font-family:Impact,"Arial Narrow","Roboto Condensed",system-ui,sans-serif;fon
  :root[data-reader-mode=page] .cover .feature{min-height:min(44rem,82svh)}
  :root[data-reader-mode=scroll] .page{scroll-margin-top:3.65rem}
 }
+
+/* Editorial edition: compact controls, typesetting, and sourced visuals */
+:root{--reading-face:Georgia,"Noto Serif Devanagari",serif;--reading-leading:1.64}
+:root[data-type=clean]{--reading-face:system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-type=editorial]{--reading-face:"Palatino Linotype","Book Antiqua",Palatino,"Noto Serif Devanagari",Georgia,serif}
+:root[data-spacing=compact]{--reading-leading:1.43}
+:root[data-spacing=relaxed]{--reading-leading:1.88}
+.body-copy,:root[data-reader-mode=page] .body-copy,.type-sample{font-family:var(--reading-face);line-height:var(--reading-leading);font-size:var(--body)}
+#type-menu{margin-inline-start:auto;font:700 1.08rem Georgia,serif;color:var(--gold);flex:none}
+.size-tools{display:grid;grid-template-columns:1fr minmax(4rem,1fr) 1fr;align-items:center;gap:.48rem;margin-bottom:1rem}
+.size-tools output{font-variant-numeric:tabular-nums;color:var(--gold);text-align:center;font-weight:800}
+.appearance-options select{width:100%}
+.type-sample{border:1px solid #c9ac86;border-radius:.35rem;margin:0;background:#f8edd9;color:#2b2325;padding:.9rem 1rem}
+.chapter-visual{margin:0 clamp(1.15rem,4.3vw,2.35rem) .68rem;display:grid;gap:.37rem;min-width:0}
+:root[data-reader-mode=page] .chapter-visual figure,.chapter-visual figure{margin:0;min-height:0;display:block}
+:root[data-reader-mode=page] .official-still .art-button,.official-still .art-button{border:1px solid #3a1725;display:block;width:100%;aspect-ratio:16/9;background:#111019}
+:root[data-reader-mode=page] .official-still .art-button img,.official-still .art-button img{object-fit:contain}
+.official-still figcaption{line-height:1.35}
+.official-play{position:relative;display:grid;grid-template-columns:2rem 1fr;grid-template-rows:auto auto;align-items:center;min-width:0;width:100%;text-align:left;border:1px solid #b08166;background:linear-gradient(134deg,#431725,#211021);color:#fff1db;border-radius:.24rem;gap:.17rem .6rem;padding:.65rem .7rem}
+.official-play>span{grid-column:1;grid-row:1/3;color:#ffce8a;text-align:center}
+.official-play b{font-size:.86rem;line-height:1.25}.official-play small{font-size:.65rem;color:#f1c7b3;letter-spacing:.05em}
+.official-play.has-thumb{display:block;overflow:hidden;min-height:0;padding:0;background:#19121b}
+.official-play.has-thumb>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.official-play.has-thumb>span{position:absolute;top:50%;left:50%;translate:-50% -50%;display:grid;place-items:center;width:3.3rem;height:2.25rem;background:#ac1738;color:white;border-radius:.3rem;box-shadow:0 2px 20px #0008;pointer-events:none}
+.official-play.has-thumb b,.official-play.has-thumb small{display:block;padding:.54rem .7rem}.official-play.has-thumb small{padding-top:0}
+.player-slot iframe{display:block;width:100%;min-height:200px;aspect-ratio:16/9;background:#110f15;border:0}
+.visual-fallback{font-size:.7rem;width:fit-content;padding:.2rem 0}
+.source-ribbon{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6rem;border:1px solid #b08771;border-radius:.24rem;text-decoration:none;padding:.45rem .65rem;min-height:44px;background:#ead8bd;font-size:.78rem;line-height:1.25;color:#682735}
+.source-ribbon span:first-child{font-size:1.15rem;font-weight:800;color:#8a3343}.source-ribbon:hover{background:#f5e2c9;border-color:#762c3b}
+.ink-divider{display:flex;align-items:center;gap:.5rem;width:min(54%,255px);margin:.85rem auto;color:#a95c52;font-size:.55rem}
+.ink-divider::before,.ink-divider::after{content:"";height:1px;background:currentColor;opacity:.6;flex:1}
+.story-lead{font-weight:600}
+:root[data-reader-mode=page]:not([lang="hi"]) .story-lead:first-of-type::first-letter{font-size:2.5em;line-height:.84;float:left;margin:.1em .12em 0 0;color:#8f2c44}
+.year-plate{display:block;padding:.42rem .75rem;background:linear-gradient(130deg,#72283b,#241a28);color:#fbd594;letter-spacing:.18em;font-size:.74rem;font-weight:850}
+:root[data-reader-mode=page] .cover-monograph{position:relative;flex:1;margin:.35rem .5rem 0;display:grid;justify-items:center;align-content:center;overflow:hidden;background:radial-gradient(circle,#812c47,transparent 60%),radial-gradient(#fac491 1px,transparent 1.2px) 0 0/9px 9px;isolation:isolate;color:#f6b783}
+.cover-monograph::before{position:absolute;inset:14%;content:"";border:1px solid #eea78e88;transform:rotate(-9deg);background:#180c1bd9;z-index:-1}
+.cover-monograph b{font:700 clamp(6rem,25vw,13rem)/.83 Georgia,serif;letter-spacing:-.12em;padding-right:.12em;text-shadow:.04em .04em #852541}
+.cover-monograph span{font-size:.73rem;font-weight:900;letter-spacing:.26em;margin-top:.6rem}
+:root[data-reader-mode=scroll] .cover-monograph{display:none}
+:root[data-reader-mode=scroll] .feature:has(.chapter-visual){align-items:center}
+:root[data-reader-mode=scroll] .feature:not(:has(.chapter-visual)){display:block;min-height:0}
+@media(max-width:690px){
+ :root .mast,:root[data-reader-mode=page] .mast{grid-template-columns:43px minmax(0,1fr) 43px 43px}
+ :root .mast #type-menu{margin:0;min-height:44px;padding:0;border:none;background:transparent}
+ :root[data-reader-mode=scroll] .feature:has(.chapter-visual){display:block}
+}
+@media print{.chapter-visual,.ink-divider{display:none!important}}
+:root{--reading-face:Georgia,"DejaVu Serif","Noto Serif Devanagari",serif}
+:root[data-type=editorial]{--reading-face:"Book Antiqua",Palatino,"Times New Roman","Liberation Serif","Noto Serif Devanagari",serif}
+.chapter-visual.after-story{margin:1rem 0 .75rem;font-family:system-ui,sans-serif}
+.story-lead{font-weight:400}
+.body-copy .english-title{margin:0 0 .7rem;font:700 .72rem/1.4 system-ui,sans-serif;letter-spacing:.035em}
+:root[data-reader-mode=page]:not([lang="hi"]) .story-lead::first-letter{font:700 2.5em/.85 Georgia,serif;float:left;margin:.07em .12em 0 0;color:#8f2c44}
+.official-play.has-thumb>span{font-size:1.45rem;line-height:1}
